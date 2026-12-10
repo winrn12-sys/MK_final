@@ -34,6 +34,14 @@
       subtitle: "ชุดที่ 4 : วัดความเข้าใจก่อนเข้าห้องสอบ บทที่ 7–12 · สัดส่วน 45% ควิซกระชับ · 40% ปลายภาค ป.ตรี · 15% กรณีศึกษา (90 ข้อ · 5 ตัวเลือก)",
       desc: "บท 7–12 ผสม 45/40/15",
       questions: window.QUESTIONS_SET4 || []
+    },
+    set5: {
+      id: "set5",
+      shortTitle: "ชุดที่ 5",
+      title: "ชุดที่ 5 : ระดับยากและตัวลวงเชิงลึก (90 ข้อ)",
+      subtitle: "ชุดที่ 5 : ระดับยากซับซ้อนและตัวลวงใกล้เคียง บทที่ 7–12 · สัดส่วน 30% ประยุกต์เข้มข้น · 37% ปลายภาคเชิงลึก · 33% กรณีศึกษา (90 ข้อ · 5 ตัวเลือก)",
+      desc: "บท 7–12 ผสม 30/37/33",
+      questions: window.QUESTIONS_SET5 || []
     }
   };
 
@@ -150,7 +158,8 @@
       set1: createDefaultSetState("set1"),
       set2: createDefaultSetState("set2"),
       set3: createDefaultSetState("set3"),
-      set4: createDefaultSetState("set4")
+      set4: createDefaultSetState("set4"),
+      set5: createDefaultSetState("set5")
     }
   };
 

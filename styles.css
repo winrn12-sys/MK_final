@@ -203,11 +203,11 @@ button, select, input {
   display: none;
 }
 
-/* Set Selector Bar (4 columns) */
+/* Set Selector Bar (5 columns) */
 .set-bar {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
 }
 
 .set-tab {
