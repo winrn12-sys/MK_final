@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คลังข้อสอบฝึกคำนวณกลยุทธ์การตลาด 3 ชุด 90 ข้อ (บทที่ 9 &amp; 12)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-badge">90 ข้อ · 3 ชุด</div>
+          <div class="brand-text">
+            <h1>คลังข้อสอบฝึกคำนวณการตลาด (บทที่ 9 &amp; 12)</h1>
+            <p id="activeSetSubtitle">ชุดที่ 1 : พื้นฐานการเลือกสูตรและคำนวณ (30 ข้อ · 5 ตัวเลือก)</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="timer-pill" id="timerPill" title="จับเวลาทำข้อสอบชุดนี้">
+            <span class="timer-dot" id="timerDot"></span>
+            <span class="timer-display" id="timerDisplay">00:00:00</span>
+            <button type="button" class="timer-btn" id="timerToggleBtn">▶ เริ่ม</button>
+            <button type="button" class="timer-reset-btn" id="timerResetBtn" title="รีเซ็ตเวลาชุดนี้">↺</button>
+          </div>
+
+          <button type="button" class="icon-pill-btn" id="themeToggleBtn" title="สลับโหมดสี">
+            ☀️ สว่าง
+          </button>
+
+          <button type="button" class="icon-pill-btn mobile-drawer-btn" id="mobilePaletteBtn">
+            📋 แผนผัง (<span id="mobileAnsweredCount">0/30</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Exam Set Selector Bar (3 Sets) -->
+      <nav class="set-bar" id="setBar" aria-label="เลือกชุดข้อสอบ">
+        <button type="button" class="set-tab active" data-set="set1">
+          <div class="set-tab-title">ชุดที่ 1 : ระดับพื้นฐาน (ง่าย)</div>
+          <div class="set-tab-meta" id="setMeta_set1">0/30 ข้อ · แทนสูตรตรงไปตรงมา</div>
+        </button>
+        <button type="button" class="set-tab" data-set="set2">
+          <div class="set-tab-title">ชุดที่ 2 : ระดับกลาง (ประยุกต์)</div>
+          <div class="set-tab-meta" id="setMeta_set2">0/30 ข้อ · คำนวณ 2–3 ขั้นตอน</div>
+        </button>
+        <button type="button" class="set-tab" data-set="set3">
+          <div class="set-tab-title">ชุดที่ 3 : ระดับยาก (กรณีศึกษา)</div>
+          <div class="set-tab-meta" id="setMeta_set3">0/30 ข้อ · ย้อนหาตัวแปรและวิเคราะห์เชิงลึก</div>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Backdrop -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- Main 2-Column Layout -->
+  <main class="app-layout">
+    <!-- Left Sidebar: Question Palette -->
+    <aside class="sidebar" id="sidebarPanel" aria-label="แผนผังข้อสอบ">
+      <div class="sidebar-header">
+        <div>
+          <h2>แผนผังข้อสอบ</h2>
+          <p class="progress-text" id="progressText">ตอบแล้ว 0 / 30 ข้อ</p>
+        </div>
+        <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="ปิดแผนผัง">✕</button>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+      </div>
+
+      <!-- Filters & Tools -->
+      <div class="sidebar-controls">
+        <select id="chapterFilter" class="chapter-select" aria-label="กรองตามหมวดบทเรียน">
+          <option value="all">ทุกหัวข้อ (30 ข้อ)</option>
+        </select>
+
+        <div class="chip-row">
+          <button type="button" class="filter-chip" id="flagFilterBtn">
+            🚩 ปักธง (<span id="flagCount">0</span>)
+          </button>
+          <button type="button" class="filter-chip hidden" id="wrongFilterBtn">
+            ❌ เฉพาะข้อผิด (<span id="wrongCount">0</span>)
+          </button>
+          <button type="button" class="filter-chip" id="shuffleBtn">
+            🔀 สลับข้อ
+          </button>
+        </div>
+      </div>
+
+      <!-- Question Dots Grid -->
+      <div class="question-grid" id="questionGrid" role="navigation" aria-label="รายการข้อสอบ"></div>
+
+      <!-- Legend -->
+      <div class="legend">
+        <span><i class="dot current"></i> กำลังทำ</span>
+        <span><i class="dot answered"></i> ตอบแล้ว</span>
+        <span><i class="dot flagged"></i> ปักธง</span>
+        <span><i class="dot correct"></i> ถูก</span>
+        <span><i class="dot wrong"></i> ผิด</span>
+      </div>
+
+      <!-- Sidebar Footer Actions -->
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-primary full-width" id="submitExamBtn">
+          ส่งข้อสอบและสรุปผลคะแนน
+        </button>
+        <button type="button" class="btn btn-danger-outline full-width" id="resetSetBtn">
+          ล้างคำตอบชุดนี้เริ่มทำใหม่
+        </button>
+      </div>
+    </aside>
+
+    <!-- Right Main Workspace -->
+    <section class="workspace">
+      <!-- Results Panel (Hidden until submitted) -->
+      <section class="results-card hidden" id="resultsPanel" aria-live="polite">
+        <div class="results-top">
+          <div>
+            <span class="pill-badge accent" id="resultsSetBadge">สรุปผลคะแนนชุดที่ 1</span>
+            <h2 class="results-heading">ผลการประเมินข้อสอบคำนวณการตลาด</h2>
+            <p class="results-sub" id="resultsSubtitle">สรุปความแม่นยำแยกตามกลุ่มสูตรบทที่ 9 และบทที่ 12</p>
+          </div>
+          <div class="score-ring-box">
+            <div class="score-hero" id="scoreHero">0 / 30</div>
+            <div class="score-pct" id="scorePct">0.0%</div>
+            <div class="score-tier" id="scoreTier">ต้องทบทวน</div>
+          </div>
+        </div>
+
+        <div class="results-meta-grid">
+          <div class="stat-box">
+            <span class="stat-label">ตอบถูกทั้งหมด</span>
+            <strong class="stat-val green" id="statCorrect">0 ข้อ</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">ตอบผิด</span>
+            <strong class="stat-val red" id="statWrong">0 ข้อ</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">ยังไม่ได้ตอบ</span>
+            <strong class="stat-val" id="statBlank">0 ข้อ</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">เวลาที่ใช้</span>
+            <strong class="stat-val accent" id="statTime">00:00:00</strong>
+          </div>
+        </div>
+
+        <div class="breakdown-section">
+          <h3>ความแม่นยำรายหัวข้อ (Topic Mastery)</h3>
+          <div class="breakdown-list" id="breakdownList"></div>
+        </div>
+
+        <div class="results-actions">
+          <button type="button" class="btn btn-primary" id="reviewAllBtn">ทบทวนทุกข้อพร้อมเฉลย</button>
+          <button type="button" class="btn btn-secondary" id="reviewWrongBtn">ทบทวนเฉพาะข้อที่ตอบผิด</button>
+          <button type="button" class="btn btn-ghost" id="printReportBtn">🖨️ พิมพ์รายงานผล</button>
+        </div>
+      </section>
+
+      <!-- Formula Reference Sheet (Above the Question Card) -->
+      <section class="formula-card" id="formulaSheet" aria-label="คลังสูตรประกอบการคำนวณ">
+        <div class="formula-header">
+          <div class="formula-title-group">
+            <span class="formula-icon">📐</span>
+            <div>
+              <h2 class="formula-title">คลังสูตรคำนวณประกอบการทำข้อสอบ (บทที่ 9 &amp; บทที่ 12)</h2>
+              <p class="formula-sub">พิจารณาวิเคราะห์ตัวแปรในโจทย์แล้วเลือกใช้สูตรที่เหมาะสม</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="toggleFormulaBtn" aria-expanded="true">
+            ▲ ซ่อนสูตร
+          </button>
+        </div>
+
+        <div class="formula-body" id="formulaBody">
+          <div class="formula-tabs" id="formulaTabs" role="tablist">
+            <button type="button" class="formula-tab active" data-cat="all">ทั้งหมด</button>
+            <button type="button" class="formula-tab" data-cat="ch9_demand">บท 9 : ความยืดหยุ่น</button>
+            <button type="button" class="formula-tab" data-cat="ch9_cost_bep">บท 9 : ต้นทุน &amp; คุ้มทุน</button>
+            <button type="button" class="formula-tab" data-cat="ch9_pricing">บท 9 : ตั้งราคา &amp; Target Cost</button>
+            <button type="button" class="formula-tab" data-cat="ch12_variance">บท 12 : แปรปรวน &amp; กำไร</button>
+            <button type="button" class="formula-tab" data-cat="ch12_roi_clv">บท 12 : ROI, ROS &amp; CLV</button>
+          </div>
+          <div class="formula-grid" id="formulaGrid"></div>
+        </div>
+      </section>
+
+      <!-- Question Card -->
+      <article class="question-card" id="questionCard">
+        <div class="q-meta-bar">
+          <div class="q-meta-left">
+            <span class="q-number" id="qNumber">ชุดที่ 1 · ข้อที่ 1 / 30</span>
+            <span class="pill-badge" id="qChapterBadge">บทที่ 9 : อุปสงค์และความยืดหยุ่น</span>
+            <span class="pill-badge diff" id="qDiffBadge">พื้นฐาน</span>
+          </div>
+          <div class="q-meta-right">
+            <button type="button" class="btn btn-ghost btn-sm mobile-inline-palette" id="inlinePaletteBtn">
+              📋 แผนผัง (<span id="inlineAnsweredCount">0/30</span>)
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="flagBtn">
+              🚩 ปักธงทบทวน
+            </button>
+          </div>
+        </div>
+
+        <p class="topic-line" id="qTopic">ประเด็นทดสอบ: ...</p>
+
+        <!-- Optional Case Scenario Box (Set 3) -->
+        <div class="scenario-box hidden" id="scenarioBox">
+          <div class="scenario-label">เหตุการณ์สมมติ (CASE SCENARIO)</div>
+          <p class="scenario-text" id="scenarioText"></p>
+        </div>
+
+        <!-- Question Prompt -->
+        <h2 class="q-prompt" id="qPrompt">กำลังโหลดข้อสอบ...</h2>
+
+        <!-- 5 Choices -->
+        <div class="choices-list" id="choicesList" role="radiogroup" aria-label="ตัวเลือกคำตอบ"></div>
+
+        <!-- Inline Tools -->
+        <div class="q-inline-tools">
+          <button type="button" class="btn btn-secondary btn-sm" id="checkSingleBtn">
+            💡 ตรวจคำตอบข้อนี้
+          </button>
+          <span class="shortcut-hint">
+            คีย์ลัด: <kbd>1</kbd>–<kbd>5</kbd> เลือกคำตอบ · <kbd>←</kbd> <kbd>→</kbd> เปลี่ยนข้อ · <kbd>F</kbd> ปักธง
+          </span>
+        </div>
+
+        <!-- Explanation Box -->
+        <div class="explanation-box hidden" id="explanationBox">
+          <div class="explanation-header" id="explanationHeader">เฉลยวิธีคำนวณ</div>
+          <div class="explanation-body" id="explanationBody"></div>
+        </div>
+
+        <!-- Question Navigation Footer -->
+        <footer class="q-nav-footer">
+          <button type="button" class="btn btn-ghost" id="prevBtn">← ข้อก่อนหน้า</button>
+          <span class="nav-position" id="navPosition">ลำดับที่ 1 จาก 30 ข้อที่แสดง</span>
+          <button type="button" class="btn btn-primary" id="nextBtn">ข้อถัดไป →</button>
+        </footer>
+      </article>
+    </section>
+  </main>
+
+  <!-- Submit Confirmation Modal -->
+  <div class="modal-overlay hidden" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+    <div class="modal-card">
+      <h3 id="submitModalTitle">ยืนยันการส่งข้อสอบชุดนี้?</h3>
+      <p class="modal-desc" id="submitModalDesc">เมื่อส่งข้อสอบแล้ว ระบบจะตรวจคะแนน แสดงเฉลยวิธีคิดทุกข้อ และหยุดจับเวลา</p>
+      <div class="modal-stats">
+        <div class="modal-stat">
+          <span>ตอบแล้ว</span>
+          <strong id="modalAnswered">0 ข้อ</strong>
+        </div>
+        <div class="modal-stat">
+          <span>ยังไม่ตอบ</span>
+          <strong id="modalRemaining">30 ข้อ</strong>
+        </div>
+        <div class="modal-stat">
+          <span>ปักธงไว้</span>
+          <strong id="modalFlagged">0 ข้อ</strong>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="cancelSubmitBtn">กลับไปทำต่อ</button>
+        <button type="button" class="btn btn-primary" id="confirmSubmitBtn">ยืนยันส่งข้อสอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="questions_set1.js"></script>
+  <script src="questions_set2.js"></script>
+  <script src="questions_set3.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
