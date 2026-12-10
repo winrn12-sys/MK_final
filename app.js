@@ -24,8 +24,16 @@
       shortTitle: "ชุดที่ 3",
       title: "ชุดที่ 3 : ระดับยาก (กรณีศึกษา)",
       subtitle: "ชุดที่ 3 : กรณีศึกษา ย้อนหาตัวแปร และวิเคราะห์เชิงลึก (30 ข้อ · 5 ตัวเลือก)",
-      desc: "ย้อนหาตัวแปรและวิเคราะห์เชิงลึก",
+      desc: "ย้อนหาตัวแปรเชิงลึก",
       questions: window.QUESTIONS_SET3 || []
+    },
+    set4: {
+      id: "set4",
+      shortTitle: "ชุดที่ 4",
+      title: "ชุดที่ 4 : รวมบท 7–12 (ผสม 40/40/20)",
+      subtitle: "ชุดที่ 4 : ผสมผสานแนวควิชประยุกต์ 40% · ปลายภาค ป.ตรี 40% · กรณีศึกษา 20% (90 ข้อ · 5 ตัวเลือก)",
+      desc: "ผสม 40/40/20 (ชุด 2–4)",
+      questions: window.QUESTIONS_SET4 || []
     }
   };
 
@@ -141,7 +149,8 @@
     sets: {
       set1: createDefaultSetState("set1"),
       set2: createDefaultSetState("set2"),
-      set3: createDefaultSetState("set3")
+      set3: createDefaultSetState("set3"),
+      set4: createDefaultSetState("set4")
     }
   };
 

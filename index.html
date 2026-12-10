@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>คลังข้อสอบฝึกคำนวณกลยุทธ์การตลาด 3 ชุด 90 ข้อ (บทที่ 9 &amp; 12)</title>
+  <title>คลังข้อสอบกลยุทธ์การตลาด 4 ชุด 180 ข้อ (คำนวณ บท 9 &amp; 12 + รวมบท 7–12)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -15,9 +15,9 @@
     <div class="topbar-inner">
       <div class="topbar-row">
         <div class="brand">
-          <div class="brand-badge">90 ข้อ · 3 ชุด</div>
+          <div class="brand-badge">180 ข้อ · 4 ชุด</div>
           <div class="brand-text">
-            <h1>คลังข้อสอบฝึกคำนวณการตลาด (บทที่ 9 &amp; 12)</h1>
+            <h1>คลังข้อสอบกลยุทธ์การตลาด (คำนวณ บท 9 &amp; 12 + รวมบท 7–12)</h1>
             <p id="activeSetSubtitle">ชุดที่ 1 : พื้นฐานการเลือกสูตรและคำนวณ (30 ข้อ · 5 ตัวเลือก)</p>
           </div>
         </div>
@@ -40,19 +40,23 @@
         </div>
       </div>
 
-      <!-- Exam Set Selector Bar (3 Sets) -->
+      <!-- Exam Set Selector Bar (4 Sets) -->
       <nav class="set-bar" id="setBar" aria-label="เลือกชุดข้อสอบ">
         <button type="button" class="set-tab active" data-set="set1">
-          <div class="set-tab-title">ชุดที่ 1 : ระดับพื้นฐาน (ง่าย)</div>
+          <div class="set-tab-title">ชุดที่ 1 : คำนวณพื้นฐาน</div>
           <div class="set-tab-meta" id="setMeta_set1">0/30 ข้อ · แทนสูตรตรงไปตรงมา</div>
         </button>
         <button type="button" class="set-tab" data-set="set2">
-          <div class="set-tab-title">ชุดที่ 2 : ระดับกลาง (ประยุกต์)</div>
+          <div class="set-tab-title">ชุดที่ 2 : คำนวณระดับกลาง</div>
           <div class="set-tab-meta" id="setMeta_set2">0/30 ข้อ · คำนวณ 2–3 ขั้นตอน</div>
         </button>
         <button type="button" class="set-tab" data-set="set3">
-          <div class="set-tab-title">ชุดที่ 3 : ระดับยาก (กรณีศึกษา)</div>
-          <div class="set-tab-meta" id="setMeta_set3">0/30 ข้อ · ย้อนหาตัวแปรและวิเคราะห์เชิงลึก</div>
+          <div class="set-tab-title">ชุดที่ 3 : คำนวณกรณีศึกษา</div>
+          <div class="set-tab-meta" id="setMeta_set3">0/30 ข้อ · ย้อนหาตัวแปรเชิงลึก</div>
+        </button>
+        <button type="button" class="set-tab" data-set="set4">
+          <div class="set-tab-title">ชุดที่ 4 : รวมบท 7–12 (ผสม)</div>
+          <div class="set-tab-meta" id="setMeta_set4">0/90 ข้อ · ผสม 40/40/20 (ชุด 2–4)</div>
         </button>
       </nav>
     </div>
@@ -283,6 +287,7 @@
   <script src="questions_set1.js"></script>
   <script src="questions_set2.js"></script>
   <script src="questions_set3.js"></script>
+  <script src="questions_set4.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

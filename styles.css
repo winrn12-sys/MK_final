@@ -203,10 +203,10 @@ button, select, input {
   display: none;
 }
 
-/* Set Selector Bar (3 columns) */
+/* Set Selector Bar (4 columns) */
 .set-bar {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 10px;
 }
 
@@ -1138,7 +1138,7 @@ button, select, input {
     padding: 14px;
   }
   .set-bar {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
   .formula-grid {
     grid-template-columns: 1fr;
